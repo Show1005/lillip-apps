@@ -54,7 +54,7 @@
             "@type": "ItemList",
             "@id": "https://show1005.github.io/lillip-apps/#apps",
             "name": "Lillip AppsのiPhoneアプリ一覧",
-            "numberOfItems": 12,
+            "numberOfItems": 13,
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -224,6 +224,21 @@
                   "image": "https://show1005.github.io/lillip-apps/assets/icons/lexicon-loom.png"
                 }
               }
+              ,{
+                "@type": "ListItem",
+                "position": 13,
+                "item": {
+                  "@type": "MobileApplication",
+                  "name": "画像整形 - 台形補正とサイズ変更",
+                  "description": "写真や書類画像の四隅を調整して台形補正し、ピクセルサイズやファイル容量を指定してJPEG・PNG・PDFで出力できるアプリ。",
+                  "applicationCategory": "UtilitiesApplication",
+                  "operatingSystem": "iOS",
+                  "url": "https://show1005.github.io/lillip-apps/apps/image-formatter/",
+                  "downloadUrl": "https://apps.apple.com/jp/app/%E7%94%BB%E5%83%8F%E6%95%B4%E5%BD%A2-%E5%8F%B0%E5%BD%A2%E8%A3%9C%E6%AD%A3%E3%81%A8%E3%82%B5%E3%82%A4%E3%82%BA%E5%A4%89%E6%9B%B4/id6842862986",
+                  "image": "https://show1005.github.io/app-legal-pages/assets/icons/image-formatter.png"
+                }
+              }
+
             ]
           }
         ]
@@ -1222,6 +1237,21 @@
             { label: "Support", href: LEGAL + "/lexicon-loom/support.html" },
           ],
         },
+        {
+          id: "image-formatter",
+          name: "画像整形",
+          category: "画像 / 書類",
+          desc: "写真の台形歪みを補正し、指定サイズ・形式で書き出すアプリ。",
+          long: "写真や書類画像の四隅を調整して台形補正し、トリミング・回転・ピクセルサイズ指定を行えます。JPEG・PNG・PDFに対応し、JPEGは容量上限も指定できます。画像処理は端末内で完結します。",
+          features: ["カメラ撮影・写真ライブラリから画像を取り込み", "四隅の調整・台形補正・回転・トリミング", "ピクセルサイズ・JPEG容量上限の指定", "JPEG・PNG・PDFで保存・共有"],
+          shots: 0,
+          icon: "https://show1005.github.io/app-legal-pages/assets/icons/image-formatter.png",
+          links: [
+            { label: "App Store", href: "https://apps.apple.com/jp/app/%E7%94%BB%E5%83%8F%E6%95%B4%E5%BD%A2-%E5%8F%B0%E5%BD%A2%E8%A3%9C%E6%AD%A3%E3%81%A8%E3%82%B5%E3%82%A4%E3%82%BA%E5%A4%89%E6%9B%B4/id6842862986", primary: true },
+            { label: "Privacy", href: LEGAL + "/image-formatter/privacy-policy.html" },
+            { label: "Support", href: LEGAL + "/image-formatter/support.html" },
+          ],
+        },
       ];
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1245,7 +1275,7 @@
         btn.className = "app-btn" + (app.soon ? " is-soon" : "");
         btn.innerHTML = `
           <span class="${app.soon ? "soon-dot" : ""}">
-            <img src="assets/icons/${app.id}.png" alt="" width="84" height="84" loading="lazy">
+            <img src="${app.icon || `assets/icons/${app.id}.png`}" alt="" width="84" height="84" loading="lazy">
           </span>
           <span class="name">${app.name}</span>`;
         btn.setAttribute("aria-label", `${app.name} の詳細を見る`);
