@@ -45,6 +45,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/app-page.css">
+    <style>
+      .screenshot-gallery { display: flex; gap: 18px; overflow-x: auto; padding: 12px 0 22px; scroll-snap-type: x mandatory; }
+      .screenshot-gallery figure { flex: 0 0 clamp(170px, 35vw, 230px); margin: 0; scroll-snap-align: start; }
+      .screenshot-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(255,255,255,.18); }
+      .screenshot-gallery figcaption { margin-top: 10px; text-align: center; font-size: .9rem; }
+    </style>
   </head>
   <body>
     <div class="aurora" aria-hidden="true"></div>
@@ -79,6 +85,17 @@
             <li>ピクセルサイズ指定・JPEG容量上限指定</li>
             <li>JPEG・PNG・PDFで保存・共有</li>
           </ul>
+        </section>
+
+        <section class="app-body" aria-labelledby="screenshots-title">
+          <h2 id="screenshots-title">アプリ画面</h2>
+          <div class="screenshot-gallery">
+            <figure><img src="../../assets/screenshots/image-formatter/01-home.png" alt="画像整形のホーム画面" loading="lazy" width="241" height="524"><figcaption>画像を取り込む</figcaption></figure>
+            <figure><img src="../../assets/screenshots/image-formatter/02-edit.png" alt="四隅を指定する台形補正画面" loading="lazy" width="241" height="524"><figcaption>台形補正</figcaption></figure>
+            <figure><img src="../../assets/screenshots/image-formatter/03-size-a4.png" alt="サイズ指定画面" loading="lazy" width="241" height="524"><figcaption>サイズ指定</figcaption></figure>
+            <figure><img src="../../assets/screenshots/image-formatter/04-pdf-a4.png" alt="PDF出力設定画面" loading="lazy" width="241" height="524"><figcaption>PDF出力</figcaption></figure>
+            <figure><img src="../../assets/screenshots/image-formatter/05-jpeg-saved.png" alt="JPEG保存完了画面" loading="lazy" width="241" height="524"><figcaption>JPEG保存</figcaption></figure>
+          </div>
         </section>
       </main>
 
