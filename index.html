@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lillip Apps｜便利でシンプルな個人開発iPhoneアプリ集</title>
-    <meta name="description" content="買い物プロフィール、NFCタグ、サブスク管理、学習、期限管理など、毎日の小さな課題をすぐ解決する個人開発iPhoneアプリを紹介します。">
+    <title>Lillip Apps｜小さく広く解決する個人開発アプリ集</title>
+    <meta name="description" content="買い物プロフィール、NFCタグ、サブスク管理、学習、期限管理など、毎日の小さな課題をすぐ解決する個人開発のiPhoneアプリとWebサービスを紹介します。">
     <meta name="author" content="Show1005">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#060a16">
@@ -15,8 +15,8 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:site_name" content="Lillip Apps">
-    <meta property="og:title" content="Lillip Apps｜便利でシンプルな個人開発iPhoneアプリ集">
-    <meta property="og:description" content="毎日の小さな課題を、すぐ解決。シンプルで使いやすい個人開発iPhoneアプリを紹介します。">
+    <meta property="og:title" content="Lillip Apps｜小さく広く解決する個人開発アプリ集">
+    <meta property="og:description" content="毎日の小さな課題を、すぐ解決。シンプルで使いやすい個人開発のiPhoneアプリとWebサービスを紹介します。">
     <meta property="og:url" content="https://show1005.github.io/lillip-apps/">
     <meta property="og:image" content="https://show1005.github.io/lillip-apps/favicon.png">
     <meta property="og:image:width" content="1254">
@@ -24,8 +24,8 @@
     <meta property="og:image:alt" content="Lillip Appsのアプリアイコン">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Lillip Apps｜便利でシンプルな個人開発iPhoneアプリ集">
-    <meta name="twitter:description" content="毎日の小さな課題を、すぐ解決。シンプルで使いやすい個人開発iPhoneアプリを紹介します。">
+    <meta name="twitter:title" content="Lillip Apps｜小さく広く解決する個人開発アプリ集">
+    <meta name="twitter:description" content="毎日の小さな課題を、すぐ解決。シンプルで使いやすい個人開発のiPhoneアプリとWebサービスを紹介します。">
     <meta name="twitter:image" content="https://show1005.github.io/lillip-apps/favicon.png">
     <meta name="twitter:image:alt" content="Lillip Appsのアプリアイコン">
 
@@ -39,7 +39,7 @@
             "url": "https://show1005.github.io/lillip-apps/",
             "name": "Lillip Apps",
             "alternateName": "リリップアップス",
-            "description": "毎日の小さな課題を解決する個人開発iPhoneアプリの紹介サイト",
+            "description": "毎日の小さな課題を解決する個人開発アプリの紹介サイト",
             "inLanguage": "ja-JP",
             "publisher": { "@id": "https://show1005.github.io/lillip-apps/#creator" }
           },
@@ -53,7 +53,7 @@
           {
             "@type": "ItemList",
             "@id": "https://show1005.github.io/lillip-apps/#apps",
-            "name": "Lillip AppsのiPhoneアプリ一覧",
+            "name": "Lillip Appsのアプリ一覧",
             "numberOfItems": 13,
             "itemListElement": [
               {
@@ -999,6 +999,7 @@
         .constellation, .grid-field, .spotlight { display: none; }
       }
     .app-badge{font-size:.55em;letter-spacing:.12em;padding:.15em .5em;border:1px solid currentColor;border-radius:999px;vertical-align:middle;opacity:.75}
+    .launcher-head{grid-column:1/-1;font-size:.8rem;letter-spacing:.18em;opacity:.65;margin:.8em 0 .2em;text-align:left}
     </style>
   </head>
   <body>
@@ -1015,7 +1016,7 @@
 
       <main class="stage">
         <section class="intro" aria-labelledby="hero-title">
-          <p class="eyebrow">INDIE iOS APPS</p>
+          <p class="eyebrow">INDIE APPS &amp; WEB SERVICES</p>
           <h1 id="hero-title">
             <img class="title-icon" src="favicon.png" alt="" width="76" height="76">
             <span class="h1-grad">Lillip Apps</span>
@@ -1023,11 +1024,11 @@
           <p class="hero-copy">
             <strong>ひとつのことを、すぐできる。</strong><br>
             買い物、NFC、サブスク、学習、期限管理など、<br>
-            毎日の小さな課題を解決するiPhoneアプリを作っています。
+            毎日の小さな課題を、小さく広く解決するアプリを作っています。
           </p>
           <ul class="stat-row" id="statRow">
             <li><strong id="statCount">0</strong><span>Apps Shipped</span></li>
-            <li><strong>iOS</strong><span>Native / Swift</span></li>
+            <li><strong>iOS + Web</strong><span>Native / Browser</span></li>
           </ul>
           <p class="hint">アイコンをタップして詳細を見る</p>
         </section>
@@ -1285,7 +1286,11 @@
       const sheetClose = document.getElementById("sheet-close");
       let lastFocused = null;
 
+      const groupHead = (label) => { const h = document.createElement("h2"); h.className = "launcher-head"; h.textContent = label; launcher.appendChild(h); };
+      groupHead("iPhoneアプリ");
+      let webHeadDone = false;
       APPS.forEach((app) => {
+        if (app.badge === "WEB" && !webHeadDone) { groupHead("Webサービス"); webHeadDone = true; }
         const btn = document.createElement("a");
         btn.href = app.href || `apps/${app.id}/`;
         btn.className = "app-btn" + (app.soon ? " is-soon" : "");
