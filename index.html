@@ -946,6 +946,11 @@
       }
 
       /* ---- responsive ---- */
+      @media (min-width: 1400px) {
+        .launcher { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .app-btn img { width: 72px; height: 72px; }
+      }
+
       @media (max-width: 900px) {
         body { overflow: auto; }
 
@@ -1039,7 +1044,6 @@
       </main>
 
       <footer class="site-footer">
-        <p><strong>Developer:</strong> Show1005</p>
       </footer>
     </div>
 
