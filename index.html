@@ -998,6 +998,7 @@
         .app-btn img, .pill, .sheet-close, .app-btn { transition: none; }
         .constellation, .grid-field, .spotlight { display: none; }
       }
+    .app-badge{font-size:.55em;letter-spacing:.12em;padding:.15em .5em;border:1px solid currentColor;border-radius:999px;vertical-align:middle;opacity:.75}
     </style>
   </head>
   <body>
@@ -1252,6 +1253,21 @@
             { label: "Support", href: LEGAL + "/image-formatter/support.html" },
           ],
         },
+        {
+          id: "tsukaimichi-cho",
+          name: "つかいみち帖",
+          category: "Web / ふるさと納税",
+          badge: "WEB",
+          href: "https://tsukaimichi.lillip-apps.com/",
+          icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23143d2b'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23f3ead8' font-family='serif'%3E%E5%B8%96%3C/text%3E%3C/svg%3E",
+          desc: "返礼品ではなく、使い道からふるさと納税を探すWebアプリ。",
+          long: "自治体の公式資料をもとに、寄附金の使い道・実施したこと・確認できた変化を分けてたどれる検索アーカイブ。原文照合済みの記録には出典リンク・引用・照合日を付けています。",
+          features: ["自治体公式資料に基づく使い道アーカイブ", "実施と変化を混同しない記録の分け方", "原文照合済み記録に出典・引用・照合日", "ブラウザですぐ使えるWebアプリ"],
+          shots: 0,
+          links: [
+            { label: "サイトを開く", href: "https://tsukaimichi.lillip-apps.com/", primary: true },
+          ],
+        },
       ];
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1271,13 +1287,13 @@
 
       APPS.forEach((app) => {
         const btn = document.createElement("a");
-        btn.href = `apps/${app.id}/`;
+        btn.href = app.href || `apps/${app.id}/`;
         btn.className = "app-btn" + (app.soon ? " is-soon" : "");
         btn.innerHTML = `
           <span class="${app.soon ? "soon-dot" : ""}">
             <img src="${app.icon || `assets/icons/${app.id}.png`}" alt="" width="84" height="84" loading="lazy">
           </span>
-          <span class="name">${app.name}</span>`;
+          <span class="name">${app.name}${app.badge ? ` <small class="app-badge">${app.badge}</small>` : ""}</span>`;
         btn.setAttribute("aria-label", `${app.name} の詳細を見る`);
         btn.addEventListener("click", (e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -1361,7 +1377,7 @@
       }
 
       function fillSheet(app) {
-        sheetIcon.src = `assets/icons/${app.id}.png`;
+        sheetIcon.src = app.icon || `assets/icons/${app.id}.png`;
         sheetCategory.textContent = app.category;
         sheetTitle.textContent = app.name;
         sheetDesc.textContent = app.desc;
@@ -1389,11 +1405,13 @@
           a.textContent = link.label;
           sheetLinks.appendChild(a);
         });
-        const detailLink = document.createElement("a");
-        detailLink.className = "pill";
-        detailLink.href = `apps/${app.id}/`;
-        detailLink.textContent = "くわしく見る";
-        sheetLinks.appendChild(detailLink);
+        if (!app.href) {
+          const detailLink = document.createElement("a");
+          detailLink.className = "pill";
+          detailLink.href = `apps/${app.id}/`;
+          detailLink.textContent = "くわしく見る";
+          sheetLinks.appendChild(detailLink);
+        }
         if (app.gallery) {
           const galleryLink = document.createElement("a");
           galleryLink.className = "pill";
